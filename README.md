@@ -2,7 +2,9 @@
 
 RK3588 板包与 U-Boot 引导固件仓库，遵循 [RKdev 板包接口 v1](https://github.com/dqsq2e2/RKdev/blob/main/docs/board-package.md)。
 
-本仓库的通用板包框架与 9 块官方板包均来自上游 [dqsq2e2/RKdev-boards](https://github.com/dqsq2e2/RKdev-boards)（锁定 `bb3a5bf`），主线 U-Boot、恢复网页（Alpine + Go Web UI）与镜像构建器来自上游 [dqsq2e2/RKdev](https://github.com/dqsq2e2/RKdev)（锁定 `7be810c`）。本仓库在上游基础上完整保留这些板包作为参考与可直接构建的实例，并按同一标准继续扩展自定义板包：`board.json`、U-Boot/Linux 配置与设备树、恢复层 rootfs overlay、外部固件引用。
+上游**主仓库**是 [dqsq2e2/RKdev](https://github.com/dqsq2e2/RKdev)（锁定 `7be810c`）：主线 U-Boot、恢复网页（Alpine + Go Web UI）、镜像构建器与[板包接口 v1](https://github.com/dqsq2e2/RKdev/blob/main/docs/board-package.md) 都在主仓库维护。
+
+[dqsq2e2/RKdev-boards](https://github.com/dqsq2e2/RKdev-boards)（锁定 `bb3a5bf`）是主仓库 README 指定的**官方板包仓库**，本仓库的通用板包框架与 9 块官方板包来自它。两个上游仓库均为原仓库（非 fork）。本仓库在其基础上完整保留这些板包作为参考与可直接构建的实例，并按同一标准继续扩展自定义板包：`board.json`、U-Boot/Linux 配置与设备树、恢复层 rootfs overlay、外部固件引用。
 
 ## 克隆（含上游源码）
 
