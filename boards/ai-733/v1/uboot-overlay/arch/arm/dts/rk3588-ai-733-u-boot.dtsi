@@ -1,24 +1,10 @@
 // SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-#include <dt-bindings/phy/phy.h>
 #include "rk3588-u-boot.dtsi"
 
 / {
 	chosen {
 		u-boot,spl-boot-order = "same-as-spl", &sdmmc, &sdhci;
 	};
-};
-
-/* U-Boot dwc_ahci reads "sata-phy" from the controller node, while the
- * vendor Linux DTB puts it on the sata-port@0 child. Mirror it here so
- * U-Boot can probe the SATA disk and boot directly from SATA. */
-&sata0 {
-	bootph-pre-ram;
-	phys = <&combphy0_ps PHY_TYPE_SATA>;
-	phy-names = "sata-phy";
-};
-
-&combphy0_ps {
-	bootph-pre-ram;
 };
 
 &gpio0 {
