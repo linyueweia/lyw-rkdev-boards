@@ -2,7 +2,7 @@
 
 RK3588 板包与 U-Boot 引导固件仓库，遵循 [RKdev 板包接口 v1](https://github.com/dqsq2e2/RKdev/blob/main/docs/board-package.md)。
 
-主线 U-Boot、恢复网页（Alpine + Go Web UI）与镜像构建器来自上游 [dqsq2e2/RKdev](https://github.com/dqsq2e2/RKdev)，本仓库只维护各块板子的板包：`board.json`、U-Boot/Linux 配置与设备树、恢复层 rootfs overlay、外部固件引用。官方 9 块板包完整保留作为参考与可直接构建的实例，自定义板从同一标准继续扩展。
+本仓库的通用板包框架与 9 块官方板包均来自上游 [dqsq2e2/RKdev-boards](https://github.com/dqsq2e2/RKdev-boards)（锁定 `bb3a5bf`），主线 U-Boot、恢复网页（Alpine + Go Web UI）与镜像构建器来自上游 [dqsq2e2/RKdev](https://github.com/dqsq2e2/RKdev)（锁定 `7be810c`）。本仓库在上游基础上完整保留这些板包作为参考与可直接构建的实例，并按同一标准继续扩展自定义板包：`board.json`、U-Boot/Linux 配置与设备树、恢复层 rootfs overlay、外部固件引用。
 
 ## 克隆（含上游源码）
 
@@ -16,16 +16,16 @@ git clone --recursive https://github.com/linyueweia/lyw-rkdev-boards.git
 
 | 板型 | 修订 | 介质 | 来源 |
 | --- | --- | --- | --- |
-| ai-733 | v1 | eMMC | 自定义（AI733 RK3588 Board） |
-| bdy-g98 | v1 | SPI NOR / eMMC | 官方 |
-| phx-r3588 | v1 | eMMC | 官方 |
-| 9tripod-i3588 | v1 | eMMC | 官方 |
-| aiui-3588 | v1 | eMMC | 官方 |
-| aiot-3588a2 | v1 | eMMC | 官方 |
-| bearkey-bq3588c | v1 | eMMC | 官方 |
-| firefly-itx-3588j | v1 | eMMC | 官方 |
-| seavo-cb-a01-a | v1 | eMMC | 官方 |
-| ctf3588 | v1 | eMMC | 官方 |
+| ai-733 | v1 | eMMC | 本仓库新增（AI733 RK3588 Board） |
+| bdy-g98 | v1 | SPI NOR / eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
+| phx-r3588 | v1 | eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
+| 9tripod-i3588 | v1 | eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
+| aiui-3588 | v1 | eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
+| aiot-3588a2 | v1 | eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
+| bearkey-bq3588c | v1 | eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
+| firefly-itx-3588j | v1 | eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
+| seavo-cb-a01-a | v1 | eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
+| ctf3588 | v1 | eMMC | [上游](https://github.com/dqsq2e2/RKdev-boards) |
 
 完整清单可随时用 `python3 scripts/board_matrix.py --names` 查看；CI 的 `lint` 矩阵自动发现 `boards/*/v1/board.json`，**新增板包不需要改任何 workflow**。
 
