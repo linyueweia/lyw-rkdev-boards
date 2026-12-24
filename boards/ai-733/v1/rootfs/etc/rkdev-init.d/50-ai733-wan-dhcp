@@ -1,37 +1,51 @@
 #!/bin/sh
-# AI-733: the PCIe RTL8168h NICs can complete deferred probe at ~12.5s,
-# later than RKdev's 4s waitForPorts(). The network controller then sees no
-# WAN and never starts udhcpc. Wait for a link and bring up WAN DHCP here.
+# AI-733: PCIe RTL8168h NICs finish deferred probe at ~12.5s, later than
+# RKdev's 4s waitForPorts(). The shared network controller then starts without
+# a WAN and never launches udhcpc. Wait until the PCIe NIC is really up, then
+# start the exact same udhcpc invocation with RKdev's DHCP callback, only if
+# the controller did not already start one.
 set -u
 export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 
-dhcp_running() {
+(
+    wan=""
+    fallback=""
+    for i in $(seq 1 150); do
+        for name in /sys/class/net/eth*; do
+            [ -d "$name" ] || continue
+            dev=$(readlink -f "$name/device" 2>/dev/null) || continue
+            case "$dev" in
+                */fe180000.pcie/*) wan=${name##*/} ;;
+            esac
+            [ -n "$fallback" ] || fallback=${name##*/}
+        done
+        [ -n "$wan" ] && break
+        sleep 0.2
+    done
+    [ -n "$wan" ] || wan="$fallback"
+    [ -n "$wan" ] || exit 0
+
+    ip link set "$wan" up || exit 0
+    for i in $(seq 1 100); do
+        [ "$(cat "/sys/class/net/$wan/carrier" 2>/dev/null)" = "1" ] && break
+        sleep 0.2
+    done
+
+    # Let the shared controller finish its one-shot apply() before deciding.
+    for i in $(seq 1 60); do
+        grep -q 'web.go:.*HTTP :80' /tmp/kdev.log 2>/dev/null && break
+        sleep 0.2
+    done
+    sleep 5
+
     for p in /proc/[0-9]*/cmdline; do
         [ -r "$p" ] || continue
         case "$(tr '\0' ' ' < "$p")" in
-            *udhcpc*" -i $1 "*) return 0 ;;
+            *udhcpc*" -i $wan "*) exit 0 ;;
         esac
     done
-    return 1
-}
 
-pick_wan() {
-    for i in $(seq 1 100); do
-        for name in eth0 eth1; do
-            [ -d "/sys/class/net/$name" ] || continue
-            ip link set "$name" up || continue
-            [ -r "/sys/class/net/$name/carrier" ] || continue
-            [ "$(cat "/sys/class/net/$name/carrier" 2>/dev/null)" = "1" ] || continue
-            echo "$name"
-            return 0
-        done
-        sleep 0.2
-    done
-    return 1
-}
-
-wan=$(pick_wan) || exit 0
-dhcp_running "$wan" && exit 0
-RKDEV_DHCP_CALLBACK=1 RKDEV_DHCP_DEV="$wan" RKDEV_DHCP_LAN=192.168.88.1/24 \
-    udhcpc -b -i "$wan" -s /usr/bin/rkdev -p "/run/udhcpc-$wan.pid" \
-    >"/tmp/udhcpc-$wan.log" 2>&1 &
+    RKDEV_DHCP_CALLBACK=1 RKDEV_DHCP_DEV="$wan" RKDEV_DHCP_LAN=192.168.88.1/24 \
+        exec udhcpc -f -i "$wan" -s /usr/bin/rkdev >"/tmp/udhcpc-$wan.log" 2>&1
+) &
+exit 0
