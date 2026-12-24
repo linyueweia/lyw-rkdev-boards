@@ -1,0 +1,45 @@
+name: 检查全部板包
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s ci -p 'test_*.py'
+
+  discover:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.boards.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: boards
+        run: echo "matrix=$(python3 scripts/board_matrix.py --matrix)" >> "$GITHUB_OUTPUT"
+
+  lint:
+    needs: discover
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/checkout-rkdev
+      - env:
+          RKDEV_BOARD: ${{ matrix.board }}
+          RKDEV_REVISION: ${{ matrix.revision }}
+          RKDEV_PROFILE: ${{ matrix.profile }}
+        run: python3 .rkdev/tools/rkdev.py lint --board "boards/$RKDEV_BOARD/$RKDEV_REVISION" --profile "$RKDEV_PROFILE"

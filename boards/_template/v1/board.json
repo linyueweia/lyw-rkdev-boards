@@ -1,0 +1,77 @@
+{
+  "board_id": "template-rk3588",
+  "compatible": "vendor,template-rk3588",
+  "default_profile": "emmc",
+  "firmware": {
+    "bl31": {
+      "sha256": "4d111f0c793035dba84b65cfa741665814ae134af8243c3bb8a87d55a0937bc3",
+      "url": "https://raw.githubusercontent.com/rockchip-linux/rkbin/4864ee05356b46444518e62f7214cadbc5e7ee03/bin/rk35/rk3588_bl31_v1.54.elf"
+    },
+    "ddr": {
+      "sha256": "ae96f7ddbc6ffa891ab24708e71930cb2968cfa7a2a0972fdc0cacd6891e4f95",
+      "url": "https://raw.githubusercontent.com/rockchip-linux/rkbin/4864ee05356b46444518e62f7214cadbc5e7ee03/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.21.bin"
+    }
+  },
+  "name": "TEMPLATE-RK3588",
+  "profiles": {
+    "emmc": {
+      "boot_fallback": "loader",
+      "boot_order": [
+        "usb",
+        "sata",
+        "sd",
+        "emmc"
+      ],
+      "capacity": 536870912,
+      "device": "/dev/mmcblk0",
+      "environment": {
+        "offsets": [
+          16777216,
+          16908288
+        ],
+        "size": 131072
+      },
+      "linux": {
+        "config": "linux.config",
+        "dts": "rk3588-template-rk3588.dts"
+      },
+      "loader": {
+        "format": "rockchip-sd",
+        "length": 16744448,
+        "offset": 32768
+      },
+      "recovery": {
+        "label": "TEMPLATE_REC",
+        "length": 234863616,
+        "offset": 33554432,
+        "partition": 1
+      },
+      "recovery_args": "console=ttyS2,1500000n8 consoleblank=0 earlycon=uart8250,mmio32,0xfeb50000 loglevel=5 cma=128M",
+      "system": {
+        "label": "TEMPLATE_SYS",
+        "offset": 268435456
+      },
+      "uboot": {
+        "config": "uboot.config",
+        "dts": "rk3588-template-rk3588.dts",
+        "overlay": "uboot-overlay"
+      }
+    }
+  },
+  "revision": "v1",
+  "rootfs_overlay": "rootfs",
+  "rootfs_packages": [
+    "dnsmasq",
+    "ethtool",
+    "hostapd",
+    "iproute2",
+    "iptables-legacy",
+    "iw",
+    "openssh-server",
+    "openssh-sftp-server",
+    "wireless-regdb",
+    "wpa_supplicant"
+  ],
+  "schema": 1,
+  "soc": "rk3588"
+}

@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3588-u-boot.dtsi"
+
+&gpio0 {
+	bootph-pre-ram;
+};
+
+&gpio1 {
+	/* Leave the internal radio off during U-Boot USB storage discovery. */
+	wifi-enable-hog {
+		/delete-property/ output-high;
+		output-low;
+	};
+
+	usb0-vbus-off-hog {
+		gpio-hog;
+		gpios = <RK_PA6 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "usb0-vbus-off";
+	};
+};
+
+/* Keep USB0 available for RockUSB in U-Boot. Linux uses it as a host. */
+&usb_host0_xhci {
+	dr_mode = "peripheral";
+};
+
+&u2phy0_otg {
+	/delete-property/ phy-supply;
+};
+
+&vcc5v0_otg {
+	status = "disabled";
+};
+
+&saradc {
+	/delete-property/ vref-supply;
+	vdd-microvolts = <1800000>;
+};
+
+&sdmmc {
+	/delete-property/ vqmmc-supply;
+};
+
+&sd_s0_pwr {
+	bootph-pre-ram;
+};
+
+&vcc_3v3_sd_s0 {
+	bootph-pre-ram;
+};
+
+&vop {
+	u-boot,hdmi = <&hdmi0>;
+	u-boot,dsi = <&dsi1>;
+};
+
+&dsi1 {
+	bridge@0 {
+		data-lanes = <1 2 3 4>;
+		u-boot,dcs-display-on;
+	};
+};

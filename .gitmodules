@@ -1,0 +1,3 @@
+[submodule "upstream/RKdev"]
+	path = upstream/RKdev
+	url = https://github.com/dqsq2e2/RKdev.git

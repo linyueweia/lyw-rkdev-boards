@@ -1,0 +1,77 @@
+{
+  "board_id": "ai-733",
+  "compatible": "ai733,rk3588",
+  "default_profile": "emmc",
+  "firmware": {
+    "bl31": {
+      "file": "rk3588_bl31_v1.48.elf",
+      "sha256": "ff717807d873ce95e5463ac29e0b5f081f8c5956d57f40376a1a3fe0fb93accf"
+    },
+    "ddr": {
+      "file": "rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin",
+      "sha256": "d89d40a8183b099589bfcffc5cc2ce9d874eb5b1d19b78bdad2cfcf45b9cb68f"
+    }
+  },
+  "name": "AI733 RK3588 Board",
+  "profiles": {
+    "emmc": {
+      "boot_fallback": "loader",
+      "boot_order": [
+        "usb",
+        "sata",
+        "sd",
+        "emmc"
+      ],
+      "capacity": 536870912,
+      "device": "/dev/mmcblk0",
+      "environment": {
+        "offsets": [
+          16777216,
+          16908288
+        ],
+        "size": 131072
+      },
+      "linux": {
+        "config": "linux.config",
+        "dts": "rk3588-ai-733.dts"
+      },
+      "loader": {
+        "format": "rockchip-sd",
+        "length": 16744448,
+        "offset": 32768
+      },
+      "recovery": {
+        "label": "AI_733_REC",
+        "length": 234863616,
+        "offset": 33554432,
+        "partition": 1
+      },
+      "recovery_args": "console=ttyS2,1500000n8 consoleblank=0 earlycon=uart8250,mmio32,0xfeb50000 loglevel=5 cma=128M",
+      "system": {
+        "label": "AI_733_SYS",
+        "offset": 268435456
+      },
+      "uboot": {
+        "config": "uboot.config",
+        "dts": "rk3588-ai-733.dts",
+        "overlay": "uboot-overlay"
+      }
+    }
+  },
+  "revision": "v1",
+  "rootfs_overlay": "rootfs",
+  "rootfs_packages": [
+    "dnsmasq",
+    "ethtool",
+    "hostapd",
+    "iproute2",
+    "iptables-legacy",
+    "iw",
+    "openssh-server",
+    "openssh-sftp-server",
+    "wireless-regdb",
+    "wpa_supplicant"
+  ],
+  "schema": 1,
+  "soc": "rk3588"
+}

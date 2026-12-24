@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3588-u-boot.dtsi"
+
+/ {
+	chosen {
+		u-boot,spl-boot-order = "same-as-spl", &sdmmc, &sdhci;
+	};
+};
+
+&gpio0 {
+	bootph-pre-ram;
+};
+
+&gpio1 {
+	bootph-pre-ram;
+};
+
+&gpio4 {
+	bootph-pre-ram;
+	/delete-node/ hdmi0-enable-hog;
+};
+
+&sd_s0_pwr {
+	bootph-pre-ram;
+};
+
+&vcc_3v3_sd_s0 {
+	bootph-pre-ram;
+};
+
+&vcc5v0_host_en {
+	bootph-pre-ram;
+};
+
+&hub_reset {
+	bootph-pre-ram;
+};
+
+&vcc5v0_host {
+	bootph-pre-ram;
+};
+
+&saradc {
+	/delete-property/ vref-supply;
+	vdd-microvolts = <1800000>;
+	status = "okay";
+};
+
+&sdmmc {
+	/delete-property/ vqmmc-supply;
+	max-frequency = <50000000>;
+};
+
+&sdio {
+	/* Wi-Fi is initialized when the recovery kernel starts. */
+	status = "disabled";
+};
+
+&sata0 {
+	phy-names = "sata-phy";
+	phys = <&combphy0_ps PHY_TYPE_SATA>;
+};
+
+&usb_host2_xhci {
+	/* The separate WWAN USB3 controller is unused by U-Boot. */
+	status = "disabled";
+};
+
+&hdmi0 {
+	enable-gpios = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
+};
+
+&dp0 {
+	u-boot,typec = <&usbc0>;
+	status = "okay";
+};
+
+&vop {
+	u-boot,hdmi = <&hdmi0>;
+	u-boot,dp = <&dp0>;
+};

@@ -1,0 +1,12 @@
+name: Checkout RKdev
+description: Check out the RKdev revision used for lint and firmware builds
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: dqsq2e2/RKdev
+        ref: 7be810c4806a43519cf0a1429d09d7c09fd4a780
+        path: .rkdev
+        persist-credentials: false

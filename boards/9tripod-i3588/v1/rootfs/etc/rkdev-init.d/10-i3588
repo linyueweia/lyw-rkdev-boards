@@ -1,0 +1,4 @@
+#!/bin/sh
+hostname 9tripod-i3588-recovery
+syslogd -C256
+. /usr/share/i3588/issue
