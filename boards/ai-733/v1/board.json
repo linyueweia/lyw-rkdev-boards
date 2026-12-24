@@ -17,7 +17,10 @@
     "emmc": {
       "boot_fallback": "loader",
       "boot_order": [
-        "sata"
+        "usb",
+        "sata",
+        "sd",
+        "emmc"
       ],
       "capacity": 536870912,
       "device": "/dev/mmcblk0",
