@@ -1,0 +1,40 @@
+#!/bin/sh
+# The two RTL8168h chips on AI-733 carry no programmed MAC in eFuse, so
+# r8169 falls back to a new random MAC on every boot (and DHCP then hands
+# out a different address each time). Pin stable locally administered MACs,
+# but only when the driver marked the address as random (addr_assign_type 1),
+# so a board with programmed MACs is left untouched.
+
+port() {
+	for n in /sys/class/net/eth*; do
+		[ -e "$n" ] || continue
+		case "$(readlink -f "$n/device" 2>/dev/null)" in
+		*"/$1/"*|*"/$1")
+			echo "${n##*/}"
+			return 0
+			;;
+		esac
+	done
+}
+
+set_mac() {
+	dev=$(port "$1")
+	[ -n "$dev" ] || return 0
+	[ "$(cat "/sys/class/net/$dev/addr_assign_type" 2>/dev/null)" = "1" ] || return 0
+	ip link set dev "$dev" address "$2" || :
+	return 0
+}
+
+# Wait briefly for both PCIe NICs so the MAC is set before rkdev starts
+# applying the network configuration.
+i=0
+while [ "$i" -lt 20 ]; do
+	[ -n "$(port a40800000.pcie)" ] && [ -n "$(port a40c00000.pcie)" ] && break
+	sleep 0.2 2>/dev/null || sleep 1
+	i=$((i + 1))
+done
+
+set_mac a40c00000.pcie 02:41:49:37:33:00
+set_mac a40800000.pcie 02:41:49:37:33:01
+
+exit 0
