@@ -75,7 +75,7 @@
         "offset": 33554432,
         "partition": 1
       },
-      "recovery_args": "console=ttyS2,1500000n8 consoleblank=0 earlycon=uart8250,mmio32,0xfeb50000 loglevel=5 cma=128M",
+      "recovery_args": "console=ttyS2,1500000n8 consoleblank=0 earlycon=uart8250,mmio32,0xfeb50000 loglevel=5 cma=128M deferred_probe_timeout=1",
       "release_url": "https://api.github.com/repos/linyueweia/lyw-rkdev-boards/releases",
       "system": {
         "label": "AI_733_SYS",
