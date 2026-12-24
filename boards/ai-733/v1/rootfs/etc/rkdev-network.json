@@ -3,12 +3,12 @@
     {
       "id": "eth0",
       "label": "RTL8168h GbE 1",
-      "device_path": "/fe180000.pcie"
+      "device_path": "/a40c00000.pcie"
     },
     {
       "id": "eth1",
       "label": "RTL8168h GbE 2",
-      "device_path": "/fe170000.pcie"
+      "device_path": "/a40800000.pcie"
     },
     {
       "id": "wifi",
