@@ -684,6 +684,21 @@
 	status = "okay";
 };
 
+/*
+ * 控制台走框架的 ttyS2；fiq-debugger 若存在必须 disabled，否则它按
+ * rockchip,serial-id = <2> 独占 uart2 注册 ttyFIQ0，与 8250 console 争用，
+ * 内核启用 CONFIG_FIQ_DEBUGGER_CONSOLE_DEFAULT_ENABLE 时会静默吞掉
+ * console=ttyS2,1500000 的输出。锁定内核树无 fiq_debugger 标签，故按根路径覆盖。
+ */
+&{/} {
+	fiq-debugger {
+		compatible = "rockchip,fiq-debugger";
+		rockchip,serial-id = <2>;
+		rockchip,baudrate = <1500000>;
+		status = "disabled";
+	};
+};
+
 &uart7 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart7m1_xfer>;

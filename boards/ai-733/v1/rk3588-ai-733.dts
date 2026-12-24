@@ -509,6 +509,25 @@
 	status = "okay";
 };
 
+/*
+ * fiq-debugger 若存在必须 disabled：它按 rockchip,serial-id = <2> 独占 uart2
+ * 并注册成 ttyFIQ0，与 8250 控制台的 ttyS2 同脚争用（内核
+ * CONFIG_FIQ_DEBUGGER_CONSOLE_DEFAULT_ENABLE=y 时会直接顶掉 console=ttyS2），
+ * 表现就是 `Starting kernel ...` 之后零字节静默。本板不引导 Android，
+ * 原厂 FIQ 通道无用；控制台只走框架的 ttyS2。
+ * 注：锁定内核树（ophub/linux-6.18.y）的 rk3588.dtsi 链本身不含 fiq-debugger
+ * 节点/标签，写 &fiq_debugger 会因标签不存在导致 DTC 失败，故按根路径覆盖：
+ * 节点存在则强制 disabled，不存在也只留下一个 disabled 节点，绝不使能。
+ */
+&{/} {
+	fiq-debugger {
+		compatible = "rockchip,fiq-debugger";
+		rockchip,serial-id = <2>;
+		rockchip,baudrate = <1500000>;
+		status = "disabled";
+	};
+};
+
 &uart6 {
 	status = "okay";
 };
