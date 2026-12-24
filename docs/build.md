@@ -19,12 +19,7 @@ DDR、BL31 或 Wi-Fi 固件等闭源件在 `board.json` 中可用三种来源（
 - `file`：由外部固件 ZIP 提供，ZIP 内路径为 `<板包目录名>/<文件名>`（单板时也可放根目录）
 - `path`：板包内相对路径
 
-外部固件 ZIP 通过 workflow 的 `firmware_bundle_url` 指定，或在仓库 Actions secrets 中设置 `RKDEV_FIRMWARE_BUNDLE_URL`。例如 `ai-733` 的实机验证 DDR/BL31 为 `file` 来源，固件包需包含：
-
-```
-ai-733/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin   d89d40a8183b099589bfcffc5cc2ce9d874eb5b1d19b78bdad2cfcf45b9cb68f
-ai-733/rk3588_bl31_v1.48.elf                           ff717807d873ce95e5463ac29e0b5f081f8c5956d57f40376a1a3fe0fb93accf
-```
+外部固件 ZIP 通过 workflow 的 `firmware_bundle_url` 指定，或在仓库 Actions secrets 中设置 `RKDEV_FIRMWARE_BUNDLE_URL`。`ai-733` 的实机验证 DDR v1.18（`d89d40a8...`）与 BL31 v1.48（`ff717807...`）已内嵌在 `boards/ai-733/v1/firmware/` 以 `path` 引用，可直接构建，无需外部固件包。
 
 ## 本地构建
 
