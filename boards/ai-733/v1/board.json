@@ -4,11 +4,11 @@
   "default_profile": "emmc",
   "firmware": {
     "bl31": {
-      "file": "rk3588_bl31_v1.48.elf",
+      "path": "firmware/rk3588_bl31_v1.48.elf",
       "sha256": "ff717807d873ce95e5463ac29e0b5f081f8c5956d57f40376a1a3fe0fb93accf"
     },
     "ddr": {
-      "file": "rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin",
+      "path": "firmware/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin",
       "sha256": "d89d40a8183b099589bfcffc5cc2ce9d874eb5b1d19b78bdad2cfcf45b9cb68f"
     }
   },

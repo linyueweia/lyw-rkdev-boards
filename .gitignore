@@ -5,3 +5,6 @@ __pycache__/
 *.bin
 *.elf
 *.dtb
+
+!boards/**/firmware/*.bin
+!boards/**/firmware/*.elf
