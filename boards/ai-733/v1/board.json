@@ -31,9 +31,34 @@
         ],
         "size": 131072
       },
+      "firmware": {
+        "brcm/brcmfmac43455-sdio.bin": {
+          "sha256": "5ecb7355e530fb06ebdc9991ceb6a697e0132499bdcac3e4fda55f5039a79a6a",
+          "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/brcm/brcmfmac43455-sdio.bin"
+        },
+        "brcm/brcmfmac43455-sdio.clm_blob": {
+          "sha256": "8e2250518bc789e53109728c3c0a6124bc3801a75a1cb4966125753cf1f0252e",
+          "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/brcm/brcmfmac43455-sdio.clm_blob"
+        },
+        "brcm/brcmfmac43455-sdio.txt": {
+          "sha256": "f434c3d64ceea0261459774c05093c374c4289e8c9be5f7013d4f9d1e47fd0cb",
+          "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/brcm/brcmfmac43455-sdio.txt"
+        },
+        "regulatory.db": {
+          "sha256": "31b14900eb290e982f52745deaec9b06dcaabb9293baf017c5118bfbef7d0a77",
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git/plain/regulatory.db?id=68a8f2f89cc58989bf4c1ade4757b2d5b680127e"
+        },
+        "regulatory.db.p7s": {
+          "sha256": "c142d2782f9ef6962888e92820d290287f0be179b3f388b1d72b541691d39fc2",
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git/plain/regulatory.db.p7s?id=68a8f2f89cc58989bf4c1ade4757b2d5b680127e"
+        }
+      },
       "linux": {
         "config": "linux.config",
-        "dts": "rk3588-ai-733.dts"
+        "dts": "rk3588-ai-733.dts",
+        "patches": [
+          "linux-brcmfmac.patch"
+        ]
       },
       "loader": {
         "format": "rockchip-sd",
@@ -64,10 +89,14 @@
   "rootfs_packages": [
     "dnsmasq",
     "ethtool",
+    "hostapd",
     "iproute2",
     "iptables-legacy",
+    "iw",
     "openssh-server",
-    "openssh-sftp-server"
+    "openssh-sftp-server",
+    "wireless-regdb",
+    "wpa_supplicant"
   ],
   "schema": 1,
   "soc": "rk3588"

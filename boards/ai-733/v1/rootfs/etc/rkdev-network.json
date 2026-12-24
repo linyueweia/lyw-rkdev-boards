@@ -9,6 +9,12 @@
       "id": "eth1",
       "label": "RTL8168h GbE 2",
       "device_path": "/fe170000.pcie"
+    },
+    {
+      "id": "wifi",
+      "label": "AP6398S Wi-Fi",
+      "device_path": "/fe2d0000.mmc",
+      "wireless": true
     }
   ],
   "defaults": {
@@ -28,14 +34,17 @@
       "nat": true
     },
     "wifi": {
-      "mode": "off",
-      "ssid": "",
-      "band": "",
-      "channel": 0
+      "mode": "ap",
+      "ssid": "AI733-RK3588-Recovery",
+      "band": "2.4",
+      "channel": 6
     }
   },
-  "station": false,
-  "ap_bands": [],
+  "station": true,
+  "ap_bands": [
+    "2.4",
+    "5"
+  ],
   "iptables": "iptables-legacy",
   "store_offset": 25165824
 }
