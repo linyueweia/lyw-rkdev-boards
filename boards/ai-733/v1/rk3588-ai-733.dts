@@ -445,6 +445,14 @@
 };
 
 &pcie2x1l0 {
+	/*
+	 * The recovery kernel is built without CONFIG_ARM_SMMU_V3, so the
+	 * inherited iommu-map (mmu600_pcie) never resolves and every PCI
+	 * device stays in deferred probe until the 10s timeout, well past
+	 * RKdev's 4s port wait window. Drop the map so the RTL8168h binds
+	 * as soon as the controller is up.
+	 */
+	/delete-property/ iommu-map;
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie30x1_0_perstn_m1_l>;
 	reset-gpios = <&gpio1 RK_PB4 GPIO_ACTIVE_HIGH>;
@@ -453,6 +461,7 @@
 };
 
 &pcie2x1l1 {
+	/delete-property/ iommu-map;
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie30x1_1_perstn>;
 	reset-gpios = <&gpio4 RK_PA2 GPIO_ACTIVE_HIGH>;
