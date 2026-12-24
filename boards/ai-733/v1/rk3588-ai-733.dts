@@ -849,11 +849,10 @@
 		};
 	};
 	bd_pcie_oscillator: pcie-oscillator {
-		compatible = "gated-fixed-clock";
+		compatible = "fixed-clock";
 		#clock-cells = <0x0>;
 		clock-frequency = <0x5f5e100>;
 		clock-output-names = "pcie30_refclk";
-		vdd-supply = <&bd_regulator_vcc3v3_pi6c_05>;
 	};
 	bd_pwm_fan: pwm-fan {
 		compatible = "pwm-fan";
